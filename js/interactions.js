@@ -1,10 +1,14 @@
-import { IDLE_DELAY_MS, PROFILE_QUOTE } from './config.js?v=20261216-4';
+import { IDLE_DELAY_MS } from './config.js?v=20261216-4';
 
 export function initQuote(){
- const quote=document.getElementById('profile-quote');
- if(!quote)return;
- const text=typeof PROFILE_QUOTE==='string'?PROFILE_QUOTE.trim():'';
- quote.textContent=text;quote.hidden=!text;
+ const thought=document.getElementById('thought');
+ const reveal=value=>thought.setAttribute('aria-expanded',String(value));
+ thought.onpointerenter=e=>{if(e.pointerType==='mouse')reveal(true)};
+ thought.onpointerleave=e=>{if(e.pointerType==='mouse')reveal(false)};
+ thought.onclick=e=>{if(e.detail===0||e.pointerType!=='mouse')reveal(thought.getAttribute('aria-expanded')!=='true')};
+ thought.onblur=()=>reveal(false);
+ document.addEventListener('pointerdown',e=>{if(!thought.contains(e.target))reveal(false)});
+ thought.onkeydown=e=>{if(e.key==='Escape')reveal(false)};
 }
 
 export function initTilt(){

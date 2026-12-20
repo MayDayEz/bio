@@ -22,7 +22,7 @@ const cards=(single?songs:songs.concat(songs)).map(([title,artist,id],i)=>{
 function show(n){
  current=(n+cards.length)%cards.length;
  cards.forEach(({a,dot},i)=>{
-  const side=(i-current+cards.length+1)%cards.length-1;
+  const side=single?0:(i-current+cards.length+1)%cards.length-1;
   a.hidden=Math.abs(side)>1;
   a.style.display=a.hidden?'none':'block';
   a.style.setProperty('--side',side);
