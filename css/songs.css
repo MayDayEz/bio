@@ -36,3 +36,6 @@
 #rail button{display:grid;place-items:center}
 #rail #prev{padding-top:10px}
 #rail #next{padding-bottom:10px}
+
+#songs.single #rail{height:clamp(150px,42vw,182px);mask-image:none;touch-action:auto}
+#songs.single #rail a{inset:10px 4%}

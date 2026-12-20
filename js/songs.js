@@ -1,15 +1,11 @@
 export function initSongs(){
 const songs=[
  ['Somebody To You','The Vamps ft. Demi Lovato','0go2nfVXFgA'],
- ['เพลงรักเพลงแรก','LANDOKMAI','N9bashij_7c'],
- ['คิดแบบไหน (Feel It Too?)','Peter-Mind','vfH6a9TuT7M'],
- ['แฟนตัวยง','วงแทมมะริน','YvcZN4QToXQ'],
- ['No.1','Tattoo Colour','d1sm_7lOm3k'],
- ['อยากได้ยินว่ารักกัน','อัสนี–วสันต์','0X5RhuzKnhY'],
-];
+ ];
 const el=id=>document.getElementById(id), rail=el('rail');
 let current=0,start=null,swiped=false;
-const cards=songs.concat(songs).map(([title,artist,id],i)=>{
+const single=songs.length===1;
+const cards=(single?songs:songs.concat(songs)).map(([title,artist,id],i)=>{
  const a=document.createElement('a'),dot=document.createElement('button');
  a.href='https://www.youtube.com/watch?v='+id;
  a.target='_blank';a.rel='noopener noreferrer';a.draggable=false;
@@ -37,6 +33,16 @@ function show(n){
  });
  const index=current%songs.length;
  el('announce').textContent=songs[index][0]+' '+(index+1)+'/'+songs.length;
+}
+if(single){
+ const section=el('songs');
+ section.classList.add('single');
+ section.removeAttribute('aria-roledescription');
+ section.setAttribute('aria-label','Favorite Song');
+ section.querySelector('h2').textContent='Favorite Song';
+ for(const id of ['prev','next','dots'])el(id).remove();
+ show(0);
+ return;
 }
 el('prev').onclick=()=>show(current-1);
 el('next').onclick=()=>show(current+1);
