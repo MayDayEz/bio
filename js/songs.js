@@ -1,6 +1,6 @@
 export function initSongs(){
 const songs=[
- ['อกหัก','bodyslam','ReUGJf6FxhM'],
+ ['Somebody To You','The Vamps ft. Demi Lovato','0go2nfVXFgA'],
  ];
 const el=id=>document.getElementById(id), rail=el('rail');
 let current=0,start=null,swiped=false;
